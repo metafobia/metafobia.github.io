@@ -12,20 +12,16 @@ const sections = [
       { name: "Luz rubia", url: "https://metafobian-code.github.io/-Short/" },
       { name: "El significado de las cosas", url: "https://metafobian-code.github.io/signos/" },
       { name: "Nada sostiene", url: "https://metafobian-code.github.io/poema-ascii.html/" },
-      { name: "El significante en el sueño", url: "https://metafobian-code.github.io/Sue-o.html/" },
       { name: "Reflejos del día a día", url: "https://metafobian-code.github.io/index.html/" },
       { name: "Cristales en tus ojos", url: "https://metafobian-code.github.io/cystal.index.html/" },
       { name: "Altazor 2.0", url: "https://metafobian-code.github.io/altazor2.0/" },
       { name: "Tenemos un problema", url: "https://metafobian-code.github.io/problemas/" },
-      { name: "Mi delirio tiene referencias", url: "https://metafobian-code.github.io/-xicos/" },
-      { name: "Robert’); DROP TABLE Students", url: "https://metafobian-code.github.io/Robert/" },
       { name: "Restart_sequence", url: "https://metafobian-code.github.io/-dem/" },
       { name: "Metáfora 404", url: "https://metafobian-code.github.io/metaforas/" },
       { name: "Arder en el código", url: "https://metafobian-code.github.io/arderencodigo/" },
       { name: "Miles de copias de ti", url: "https://metafobian-code.github.io/Copias/" },
       { name: "Un sueño dentro de otro sueño", url: "https://metafobian-code.github.io/sue-os/" },
-      { name: "Carta desde después", url: "https://metafobian-code.github.io/newpost/" },
-      { name: "La figura lógica de la velocidad", url: "https://metafobian-code.github.io/figuras/" }
+      { name: "Carta desde después", url: "https://metafobian-code.github.io/newpost/" }
     ]
   },
   {
@@ -76,6 +72,15 @@ const sections = [
       { name: "Relatividad de la vela", url: "https://metafobian-code.github.io/bucle/" },
       { name: "Jardín digital — 404", url: "https://metafobian-code.github.io/serpientes/" },
       { name: "Paraíso perdido", url: "https://metafobian-code.github.io/paraisoperdido/" }
+    ]
+  },
+  {
+    name: "Arrebatos textuales",
+    children: [
+      { name: "La figura lógica de la velocidad", url: "https://metafobian-code.github.io/figuras/" },
+      { name: "Mi delirio tiene referencias", url: "https://metafobian-code.github.io/-xicos/" },
+      { name: "El significante en el sueño", url: "https://metafobian-code.github.io/Sue-o.html/" },
+      { name: "Robert’); DROP TABLE Students", url: "https://metafobian-code.github.io/Robert/" }
     ]
   }
 ];
