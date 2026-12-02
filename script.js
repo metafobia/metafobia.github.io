@@ -17,7 +17,6 @@ const sections = [
       { name: "Altazor 2.0", url: "https://metafobian-code.github.io/altazor2.0/" },
       { name: "Tenemos un problema", url: "https://metafobian-code.github.io/problemas/" },
       { name: "Restart_sequence", url: "https://metafobian-code.github.io/-dem/" },
-      { name: "Metáfora 404", url: "https://metafobian-code.github.io/metaforas/" },
       { name: "Arder en el código", url: "https://metafobian-code.github.io/arderencodigo/" },
       { name: "Miles de copias de ti", url: "https://metafobian-code.github.io/Copias/" },
       { name: "Un sueño dentro de otro sueño", url: "https://metafobian-code.github.io/sue-os/" },
@@ -80,7 +79,8 @@ const sections = [
       { name: "La figura lógica de la velocidad", url: "https://metafobian-code.github.io/figuras/" },
       { name: "Mi delirio tiene referencias", url: "https://metafobian-code.github.io/-xicos/" },
       { name: "El significante en el sueño", url: "https://metafobian-code.github.io/Sue-o.html/" },
-      { name: "Robert’); DROP TABLE Students", url: "https://metafobian-code.github.io/Robert/" }
+      { name: "Robert’); DROP TABLE Students", url: "https://metafobian-code.github.io/Robert/" },
+      { name: "Metáfora 404", url: "https://metafobian-code.github.io/metaforas/" }
     ]
   }
 ];
