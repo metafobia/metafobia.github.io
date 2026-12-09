@@ -82,7 +82,8 @@ const sections = [
       { name: "El significante en el sueño", url: "https://metafobian-code.github.io/Sue-o.html/" },
       { name: "Robert’); DROP TABLE Students", url: "https://metafobian-code.github.io/Robert/" },
       { name: "Metáfora 404", url: "https://metafobian-code.github.io/metaforas/" },
-      { name: "Metáfora ∞", url: "https://metafobian-code.github.io/Otro404/" }
+      { name: "Metáfora ∞", url: "https://metafobian-code.github.io/Otro404/" },
+      { name: "Kernel panic", url: "https://metafobian-code.github.io/errorcategorial/" }
     ]
   }
 ];
