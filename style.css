@@ -225,3 +225,27 @@ body{background:#000;color:var(--fg);font-family:Georgia,"Times New Roman",serif
   opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .6s ease,transform .6s ease;white-space:nowrap}
 .title-hint.on{opacity:1;transform:none;pointer-events:auto}
 .title-hint:hover,.title-hint:focus-visible{color:#000;background:#7dffa8;outline:none}
+
+/* ---- La ilustración se está programando ---- */
+.coders{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.cz{position:absolute;border:1px dashed rgba(125,255,168,.55);background:rgba(125,255,168,.04);opacity:0;transition:opacity .6s ease,border-color .4s,background .4s;overflow:hidden}
+.cz::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(125,255,168,.9),transparent);box-shadow:0 0 10px rgba(125,255,168,.7);animation:czscan 1.6s linear infinite}
+@keyframes czscan{from{top:0}to{top:100%}}
+.cz.on{opacity:1}
+.cz.done{border-style:solid;border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.08)}
+.cz.done::after{display:none}
+.cz-tag{position:absolute;left:3px;top:2px;font:9px/1 "Courier New",monospace;color:#7dffa8;letter-spacing:.04em;text-shadow:0 0 4px #000}
+.cz.done .cz-tag{color:#fff}
+.cw{position:absolute;background:rgba(6,8,10,.78);border:1px solid rgba(125,255,168,.25);border-radius:5px;box-shadow:0 6px 24px rgba(0,0,0,.55);
+  opacity:0;transform:translateY(6px);transition:opacity .6s ease,transform .6s ease;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.cw.on{opacity:.95;transform:none}
+.cw-bar{display:flex;align-items:center;gap:6px;padding:4px 8px;border-bottom:1px solid rgba(125,255,168,.15);font:10px/1.2 "Courier New",monospace;color:#7f8a84;letter-spacing:.04em}
+.cw-bar i{width:6px;height:6px;border-radius:50%;background:#7dffa8;box-shadow:0 0 6px #7dffa8}
+.cw pre{margin:0;padding:6px 9px 8px;font:11px/1.5 "Courier New",Courier,monospace;color:#d6dbd8;white-space:pre-wrap;word-break:break-word}
+.cw pre div{min-height:1.5em}
+.cw .c-kw{color:#c792ea}.cw .c-num{color:#f7c76c}.cw .c-str{color:#9ee6a8}.cw .c-com{color:#6b7570;font-style:italic}
+.cw-caret{display:inline-block;width:.55em;height:1em;vertical-align:-.15em;background:#7dffa8;animation:cwb 1s steps(1) infinite}
+@keyframes cwb{50%{opacity:0}}
+.is-ascii .coders{display:none}
+@media (max-width:760px){.cw pre{font-size:10px}.cz-tag{display:none}}
+@media (prefers-reduced-motion:reduce){.cz::after,.cw-caret{animation:none}}

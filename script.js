@@ -1663,5 +1663,116 @@ async function visitorPoem() {
   window.startSaver = start; // para probar: startSaver() en la consola real
 })();
 
+// ---------- La ilustración se está programando ----------
+// Ventanas de código aparecen sobre la imagen y la "escriben" región por región:
+// un recuadro punteado marca la zona, una línea la recorre y, al terminar, la zona se compila.
+(() => {
+  const col = document.querySelector(".col--right");
+  if (!col) return;
+  const layer = document.createElement("div");
+  layer.className = "coders"; layer.setAttribute("aria-hidden", "true");
+  col.appendChild(layer);
+  const R = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[(Math.random() * a.length) | 0];
+  const n = (a, b) => Math.round(R(a, b));
+  // fragmentos de código sobre lo que hay en la ilustración
+  const FILES = [
+    ["luna.js", () => [
+      `const luna = esfera(${n(120, 180)}, ${n(40, 70)});`,
+      `luna.grafito = ${R(.6, .9).toFixed(2)};`,
+      `for (const capa of nubes) {`,
+      `  capa.cubrir(luna, ${R(.1, .4).toFixed(2)});`,
+      `}`,
+      `render(luna); // ok`]],
+    ["cabello.glsl", () => [
+      `uniform float viento; // ${R(.1, .9).toFixed(2)}`,
+      `vec2 rizo = espiral(uv, ${n(3, 9)}.0);`,
+      `float trazo = lapiz(rizo) * 0.${n(70, 99)};`,
+      `gl_FragColor = vec4(vec3(trazo), 1.0);`]],
+    ["pixeles.c", () => [
+      `for (int i = 0; i < ${n(200, 900)}; i++) {`,
+      `  px[i].x += huida(${n(1, 9)});`,
+      `  px[i].alfa *= 0.${n(80, 99)};`,
+      `}`,
+      `/* el dibujo se deshace en datos */`]],
+    ["rostro.py", () => [
+      `ojos = cerrar(par, suavidad=${R(.5, 1).toFixed(2)})`,
+      `boca = linea(${n(10, 40)}, curva=-0.${n(1, 4)})`,
+      `sombra = carbon(pomulo, capas=${n(3, 7)})`,
+      `rostro.componer(ojos, boca, sombra)`]],
+    ["polilla.ts", () => [
+      `const alas = new Malla(${n(32, 96)}, ${n(16, 48)});`,
+      `alas.textura = "ojo_en_el_dorso";`,
+      `hilo.atar(mano, polilla, ${n(3, 8)});`,
+      `polilla.latir(${n(40, 70)}); // bpm`]],
+    ["mano.rs", () => [
+      `let dedos = Trazo::nuevo(${n(4, 5)});`,
+      `dedos.tension(${R(.2, .8).toFixed(2)});`,
+      `hilos.colgar(&dedos, ${n(3, 6)});`,
+      `// sostiene algo que no se ve`]],
+    ["metafora.404", () => [
+      `> compilando la imagen...`,
+      `  advertencia: el signo excede`,
+      `  al objeto en ${n(2, 40)} pixeles`,
+      `> 404: significado no encontrado`,
+      `> se renderiza igual.`]],
+  ];
+  const coarse = matchMedia("(max-width:760px)").matches;
+  const MAX = coarse ? 1 : 3;
+  let live = 0;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function hl(line) {   // resaltado mínimo de sintaxis, siempre como texto (nunca HTML)
+    const frag = document.createDocumentFragment();
+    line.split(/(\/\/.*$|\/\*.*\*\/|"[^"]*"|\b\d+(?:\.\d+)?\b|\b(?:const|let|for|float|vec2|vec4|uniform|int|new|return)\b)/).forEach(t => {
+      if (!t) return;
+      const sp = document.createElement("span");
+      sp.className = /^(\/\/|\/\*)/.test(t) ? "c-com" : /^"/.test(t) ? "c-str" : /^\d/.test(t) ? "c-num" : /^(const|let|for|float|vec2|vec4|uniform|int|new|return)$/.test(t) ? "c-kw" : "";
+      sp.textContent = t; frag.appendChild(sp);
+    });
+    return frag;
+  }
+  async function spawn() {
+    if (live >= MAX || document.hidden || col.classList.contains("is-ascii")) return;
+    live++;
+    const W = col.clientWidth, H = col.clientHeight;
+    const [file, gen] = pick(FILES), lines = gen();
+    // zona de la imagen que se "programa"
+    const zw = R(.18, .34) * W, zh = R(.14, .28) * H, zx = R(.04, .96) * W - zw / 2, zy = R(.06, .9) * H - zh / 2;
+    const zone = document.createElement("div"); zone.className = "cz";
+    zone.style.cssText = `left:${Math.max(4, zx)}px;top:${Math.max(4, zy)}px;width:${zw}px;height:${zh}px`;
+    const tag = document.createElement("span"); tag.className = "cz-tag";
+    tag.textContent = `${Math.round(zx)},${Math.round(zy)} · ${Math.round(zw)}×${Math.round(zh)}`;
+    zone.appendChild(tag); layer.appendChild(zone);
+    // ventana de código, cerca de la zona pero dentro de la imagen
+    const win = document.createElement("div"); win.className = "cw";
+    const ww = Math.min(coarse ? W * .72 : W * .46, 300);
+    let wx = zx + zw + 10, wy = zy;
+    if (wx + ww > W - 6) wx = Math.max(6, zx - ww - 10);
+    wy = Math.min(Math.max(6, wy), H - 140);
+    win.style.cssText = `left:${wx}px;top:${wy}px;width:${ww}px`;
+    const bar = document.createElement("div"); bar.className = "cw-bar"; bar.textContent = file;
+    const dot = document.createElement("i"); bar.prepend(dot);
+    const pre = document.createElement("pre"); win.append(bar, pre); layer.appendChild(win);
+    requestAnimationFrame(() => { zone.classList.add("on"); win.classList.add("on"); });
+    const caret = document.createElement("span"); caret.className = "cw-caret";
+    for (const L of lines) {
+      const row = document.createElement("div"); pre.appendChild(row); row.appendChild(caret);
+      if (reduce) { row.prepend(hl(L)); continue; }
+      let typed = "";
+      for (const ch of L) {
+        typed += ch; row.textContent = ""; row.append(hl(typed), caret);
+        await new Promise(r => setTimeout(r, 22 + Math.random() * 38));
+      }
+      await new Promise(r => setTimeout(r, 160 + Math.random() * 260));
+    }
+    zone.classList.add("done"); tag.textContent = "✓ compilado";
+    await new Promise(r => setTimeout(r, reduce ? 3000 : 1600));
+    zone.classList.remove("on"); win.classList.remove("on");
+    await new Promise(r => setTimeout(r, 700));
+    zone.remove(); win.remove(); live--;
+  }
+  (function loop() { spawn(); setTimeout(loop, (coarse ? 4200 : 2400) + Math.random() * 2400); })();
+})();
+
 route();
 if (!reduceMotion.matches) requestAnimationFrame(frame);
