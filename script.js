@@ -42,7 +42,8 @@ const sections = [
       { name: "Contexto de tokens", url: "https://metafobian-code.github.io/Tokens/" },
       { name: "Cielo en error", url: "https://metafobian-code.github.io/Skyglitch/" },
       { name: "Desgaste", url: "https://metafobian-code.github.io/Desgaste/" },
-      { name: "Te espero cuando el código arda", url: "https://metafobian-code.github.io/Espero/" }
+      { name: "Te espero cuando el código arda", url: "https://metafobian-code.github.io/Espero/" },
+      { name: "15%", url: "https://metafobian-code.github.io/tasas/" }
     ]
   },
   {
