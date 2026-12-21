@@ -44,7 +44,8 @@ const sections = [
       { name: "Desgaste", url: "https://metafobian-code.github.io/Desgaste/" },
       { name: "Te espero cuando el código arda", url: "https://metafobian-code.github.io/Espero/" },
       { name: "15%", url: "https://metafobian-code.github.io/tasas/" },
-      { name: "Wittgenstein", url: "https://metafobian-code.github.io/Wittegenstein/" }
+      { name: "Wittgenstein", url: "https://metafobian-code.github.io/Wittegenstein/" },
+      { name: "Páginas", url: "https://metafobian-code.github.io/-/" }
     ]
   },
   {
